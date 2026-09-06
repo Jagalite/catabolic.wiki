@@ -179,4 +179,4 @@ migrations 1 through 6 remain unchanged.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/MIGRATIONS.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/MIGRATIONS.md). This wiki page is generated from that source; see [Development](Development) for publishing.

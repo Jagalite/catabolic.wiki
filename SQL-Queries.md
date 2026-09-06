@@ -243,4 +243,4 @@ eligibility and deadlines, joined with profile/file identifiers. Filter by profi
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/QUERYING.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/QUERYING.md). This wiki page is generated from that source; see [Development](Development) for publishing.

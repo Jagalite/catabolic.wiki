@@ -164,4 +164,4 @@ These are exploratory integration measurements, not consumer compatibility claim
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/SCALE_BENCHMARKS.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/SCALE_BENCHMARKS.md). This wiki page is generated from that source; see [Development](Development) for publishing.

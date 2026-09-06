@@ -160,4 +160,4 @@ These fields are read-only; see [ENRICHMENT.md](Enrichment) for examples.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/GRAPHQL.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/GRAPHQL.md). This wiki page is generated from that source; see [Development](Development) for publishing.

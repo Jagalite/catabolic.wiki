@@ -377,4 +377,4 @@ invocation. See `catabolic docs testing` for real media and storage acceptance.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/ENRICHMENT.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/ENRICHMENT.md). This wiki page is generated from that source; see [Development](Development) for publishing.

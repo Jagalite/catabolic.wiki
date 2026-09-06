@@ -275,4 +275,4 @@ bulk output removals before any filesystem changes.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/OPERATIONS.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/OPERATIONS.md). This wiki page is generated from that source; see [Development](Development) for publishing.

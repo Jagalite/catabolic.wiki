@@ -148,4 +148,4 @@ and ownership state if you intend to resume managing those outputs.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/INSTALLATION.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/INSTALLATION.md). This wiki page is generated from that source; see [Development](Development) for publishing.

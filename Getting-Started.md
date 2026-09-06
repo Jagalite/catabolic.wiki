@@ -153,4 +153,4 @@ routine runs, continue with [operations](Operations).
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/GETTING_STARTED.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/GETTING_STARTED.md). This wiki page is generated from that source; see [Development](Development) for publishing.

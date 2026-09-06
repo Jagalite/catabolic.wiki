@@ -197,4 +197,4 @@ across profiles. Manifest v2 carries their vocabulary and attributed assertions.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/MEDIA_MODEL.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/MEDIA_MODEL.md). This wiki page is generated from that source; see [Development](Development) for publishing.

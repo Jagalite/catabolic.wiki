@@ -161,4 +161,4 @@ recreates or purges links.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/HARDLINKS.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/HARDLINKS.md). This wiki page is generated from that source; see [Development](Development) for publishing.

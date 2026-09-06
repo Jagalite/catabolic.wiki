@@ -21,7 +21,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
-| [Overview](Overview) | Capabilities, installation and first movie output |
+| [Overview](Overview) | What Catabolic does and how to try it |
 | [Installation](Installation) | pip, pipx, optional tools and upgrades |
 | [Getting Started](Getting-Started) | A runnable disposable first catalog |
 | [FAQ](FAQ) | Common questions and scope |

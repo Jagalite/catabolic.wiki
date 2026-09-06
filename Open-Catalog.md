@@ -166,4 +166,4 @@ symlink targets; [HARDLINKS.md](Hardlinks) defines those semantics.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/OPEN_CATALOG.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/OPEN_CATALOG.md). This wiki page is generated from that source; see [Development](Development) for publishing.

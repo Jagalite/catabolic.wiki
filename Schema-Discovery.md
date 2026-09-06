@@ -120,4 +120,4 @@ For output link modes, hardlink ownership, retained data and manifest v3, see
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/SCHEMAS.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/SCHEMAS.md). This wiki page is generated from that source; see [Development](Development) for publishing.

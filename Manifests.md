@@ -154,4 +154,4 @@ For hardlink catalogs, symlink target/comparison fields are null and
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/MANIFESTS.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/MANIFESTS.md). This wiki page is generated from that source; see [Development](Development) for publishing.

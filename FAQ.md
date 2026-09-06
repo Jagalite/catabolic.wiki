@@ -119,4 +119,4 @@ establish every server version or network filesystem works.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/FAQ.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/FAQ.md). This wiki page is generated from that source; see [Development](Development) for publishing.

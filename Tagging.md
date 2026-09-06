@@ -221,4 +221,4 @@ layout version 1 is independent of this manifest version and remains unchanged.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/TAGGING.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/TAGGING.md). This wiki page is generated from that source; see [Development](Development) for publishing.

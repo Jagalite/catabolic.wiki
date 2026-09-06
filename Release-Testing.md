@@ -129,4 +129,4 @@ same validated wheel. Local success alone is not evidence that remote CI passed.
 
 ---
 
-[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/RELEASE_TESTING.md). This wiki page is generated from that source; see [Development](Development) for publishing.
+[Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/RELEASE_TESTING.md). This wiki page is generated from that source; see [Development](Development) for publishing.
