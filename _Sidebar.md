@@ -1,0 +1,48 @@
+<!--
+SPDX-FileCopyrightText: 2026 The Catabolic Contributors
+SPDX-License-Identifier: MIT
+-->
+
+
+[Documentation home](Home)
+
+**Start here**
+
+- [Overview](Overview)
+- [Installation](Installation)
+- [Getting Started](Getting-Started)
+- [FAQ](FAQ)
+
+**Catalog and curate**
+
+- [Operations](Operations)
+- [Media Model](Media-Model)
+- [Tagging](Tagging)
+- [Enrichment](Enrichment)
+
+**Query and automate**
+
+- [SQL Queries](SQL-Queries)
+- [GraphQL](GraphQL)
+- [Query Folders](Query-Folders)
+- [Automation](Automation)
+- [Schema Discovery](Schema-Discovery)
+
+**Generate and share**
+
+- [Output Layouts](Output-Layouts)
+- [Native Layout](Native-Layout)
+- [Application Compatibility](Application-Compatibility)
+- [Hardlinks](Hardlinks)
+- [Manifests](Manifests)
+- [Open Catalog](Open-Catalog)
+
+**Operate and contribute**
+
+- [Database Migrations](Database-Migrations)
+- [Troubleshooting](Troubleshooting)
+- [Performance](Performance)
+- [Architecture](Architecture)
+- [Development](Development)
+- [Release Testing](Release-Testing)
+- [Roadmap](Roadmap)
