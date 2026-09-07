@@ -49,6 +49,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Generated Media](Generated-Media) | Recipes, saved outputs and recovery |
 | [Output Layouts](Output-Layouts) | Custom templates and naming rules |
 | [Native Layout](Native-Layout) | Catabolic's versioned all-media naming |
 | [Application Compatibility](Application-Compatibility) | 20 targets, exports and imports |
