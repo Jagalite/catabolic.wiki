@@ -51,6 +51,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Processing Rules](Processing-Rules) | Retroactive rendering rules and storage estimates |
 | [Generated Media](Generated-Media) | Recipes, saved outputs and recovery |
 | [Output Layouts](Output-Layouts) | Custom templates and naming rules |
 | [Native Layout](Native-Layout) | Catabolic's versioned all-media naming |

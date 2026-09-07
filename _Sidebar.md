@@ -32,6 +32,7 @@ SPDX-License-Identifier: MIT
 
 **Generate and share**
 
+- [Processing Rules](Processing-Rules)
 - [Generated Media](Generated-Media)
 - [Output Layouts](Output-Layouts)
 - [Native Layout](Native-Layout)
