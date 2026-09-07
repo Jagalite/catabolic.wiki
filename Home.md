@@ -30,6 +30,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Entry Worklog](Entry-Worklog) | Entry status, completion checks and append-only worklogs |
 | [Operations](Operations) | Sources, profiles, scans, sync and recovery |
 | [Media Model](Media-Model) | Items, identities, file roles and relationships |
 | [Tagging](Tagging) | Vocabulary, aliases, hierarchy and provenance |

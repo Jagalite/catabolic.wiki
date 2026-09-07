@@ -15,6 +15,7 @@ SPDX-License-Identifier: MIT
 
 **Catalog and curate**
 
+- [Entry Worklog](Entry-Worklog)
 - [Operations](Operations)
 - [Media Model](Media-Model)
 - [Tagging](Tagging)
