@@ -11,6 +11,7 @@ SPDX-License-Identifier: MIT
 - [Overview](Overview)
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
+- [Recommended Workflow](Recommended-Workflow)
 - [FAQ](FAQ)
 
 **Catalog and curate**
@@ -41,6 +42,7 @@ SPDX-License-Identifier: MIT
 
 **Operate and contribute**
 
+- [Maintenance](Maintenance)
 - [Database Migrations](Database-Migrations)
 - [Troubleshooting](Troubleshooting)
 - [Performance](Performance)

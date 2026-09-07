@@ -24,6 +24,7 @@ Bind sources → scan → identify and tag → select and name
 | [Overview](Overview) | What Catabolic does and how to try it |
 | [Installation](Installation) | pip, pipx, optional tools and upgrades |
 | [Getting Started](Getting-Started) | A runnable disposable first catalog |
+| [Recommended Workflow](Recommended-Workflow) | The everyday cataloging and maintenance cycle |
 | [FAQ](FAQ) | Common questions and scope |
 
 ## Catalog and curate
@@ -62,6 +63,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Maintenance](Maintenance) | On-demand upkeep and backlog statistics |
 | [Database Migrations](Database-Migrations) | Backups, rehearsal and schema upgrades |
 | [Troubleshooting](Troubleshooting) | Diagnose blockers and consumer paths |
 | [Performance](Performance) | Measured workloads and scaling boundaries |
