@@ -51,6 +51,9 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Automatic Catalog Updates](Automatic-Catalog-Updates) | Durable completion-triggered catalog link updates |
+| [Network Processors](Network-Processors) | HTTP adapters, worker leases and measured estimates |
+| [Rendition Workflows](Rendition-Workflows) | Publish rendition libraries and import external results |
 | [Processing Rules](Processing-Rules) | Retroactive rendering rules and storage estimates |
 | [Generated Media](Generated-Media) | Recipes, saved outputs and recovery |
 | [Output Layouts](Output-Layouts) | Custom templates and naming rules |
@@ -69,6 +72,7 @@ Bind sources → scan → identify and tag → select and name
 | [Troubleshooting](Troubleshooting) | Diagnose blockers and consumer paths |
 | [Performance](Performance) | Measured workloads and scaling boundaries |
 | [Architecture](Architecture) | Application and database ownership boundaries |
+| [Processing Architecture Review](Processing-Architecture-Review) | Source comparisons and proposed processing integrations |
 | [Development](Development) | Setup, tests and documentation publishing |
 | [Release Testing](Release-Testing) | Package, storage and consumer acceptance |
 | [Roadmap](Roadmap) | Recorded plans and implementation milestones |

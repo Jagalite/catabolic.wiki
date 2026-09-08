@@ -32,6 +32,9 @@ SPDX-License-Identifier: MIT
 
 **Generate and share**
 
+- [Automatic Catalog Updates](Automatic-Catalog-Updates)
+- [Network Processors](Network-Processors)
+- [Rendition Workflows](Rendition-Workflows)
 - [Processing Rules](Processing-Rules)
 - [Generated Media](Generated-Media)
 - [Output Layouts](Output-Layouts)
@@ -48,6 +51,7 @@ SPDX-License-Identifier: MIT
 - [Troubleshooting](Troubleshooting)
 - [Performance](Performance)
 - [Architecture](Architecture)
+- [Processing Architecture Review](Processing-Architecture-Review)
 - [Development](Development)
 - [Release Testing](Release-Testing)
 - [Roadmap](Roadmap)
