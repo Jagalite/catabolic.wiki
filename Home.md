@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 -->
 
 
-Catabolic catalogs media across source locations in SQLite and builds organized symlink or hardlink folders. People and agents supply identities and curation; the CLI supplies inventory, queries, naming and recoverable operations.
+Catabolic gives people and agents a durable media catalog. Queries select state, rules perform explicit processing, and projections publish maintained outputs. Consumer bindings connect those outputs to Plex or Jellyfin; optional Apprise notifications report what happened.
 
 Start with [Installation](Installation), then [Getting Started](Getting-Started). The walkthrough uses a disposable document, so no existing media library is needed.
 
@@ -21,6 +21,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Programmable Catalog](Programmable-Catalog) | Queries, rules and projections over one durable catalog |
 | [Overview](Overview) | What Catabolic does and how to try it |
 | [Installation](Installation) | pip, pipx, optional tools and upgrades |
 | [Getting Started](Getting-Started) | A runnable disposable first catalog |
@@ -51,6 +52,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Output Consumers](Output-Consumers) | Plex and Jellyfin bindings, durable scans and optional Apprise notifications |
 | [Automatic Catalog Updates](Automatic-Catalog-Updates) | Durable completion-triggered catalog link updates |
 | [Network Processors](Network-Processors) | HTTP adapters, worker leases and measured estimates |
 | [Rendition Workflows](Rendition-Workflows) | Publish rendition libraries and import external results |
@@ -67,6 +69,11 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Consumer Architecture](Consumer-Architecture) | Publication ownership, adapter decisions and schema 17 migration |
+| [Consumer Validation](Consumer-Validation) | Protocol, recovery and installed-package evidence; live-server limits |
+| [Programmable Catalog Validation](Programmable-Catalog-Validation) | Executed regression, consumer and scale evidence |
+| [Programmable Catalog Review](Programmable-Catalog-Review) | Repository findings and incremental schema 15-16 implementation |
+| [Experience Acceptance](Experience-Acceptance) | Next phase: complete workflow and agent acceptance benchmark |
 | [Maintenance](Maintenance) | On-demand upkeep and backlog statistics |
 | [Database Migrations](Database-Migrations) | Backups, rehearsal and schema upgrades |
 | [Troubleshooting](Troubleshooting) | Diagnose blockers and consumer paths |
@@ -83,6 +90,8 @@ Bind sources → scan → identify and tag → select and name
 - Identification is independent of output placement.
 - Layout application changes desired mappings; sync changes links.
 - A manifest is a catalog snapshot, not a full database backup.
-- Naming support and successful application scans are separate evidence.
+- Naming support, scan acceptance and verified indexing are separate evidence.
+- Automatic delivery needs an enabled binding; delayed retries need a scheduled or supervised worker.
+- Notifications have independent delivery state and do not control media servers.
 
 [Source and issues](https://github.com/Jagalite/catabolic) · [Current CI](https://github.com/Jagalite/catabolic/actions) · [MIT license](https://github.com/Jagalite/catabolic/blob/main/LICENSE)

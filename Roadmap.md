@@ -5,6 +5,14 @@ SPDX-FileCopyrightText: 2026 The Catabolic Contributors
 SPDX-License-Identifier: MIT
 -->
 
+Schemas 15–16 implement the [programmable catalog foundation](Programmable-Catalog): reusable SQL/GraphQL query contracts, operation rules and projection configuration over the existing durable catalog. [Repository findings](Programmable-Catalog-Review) explain retained boundaries and deliberate limits. Historical milestones below retain their original scope.
+
+The configuration-transfer follow-up adds bounded `program export/import` bundles,
+explicit resource mappings, atomic dry-run and repeat imports. The native-processing
+follow-up adds AV1/Opus, explicit tone mapping, waveform and normalization presets,
+plus optional PDF-text and raster-OCR adapters. See the validation record for
+executed lanes and missing local tools. Isolated agent trials remain follow-up work.
+
 Status: roadmap accepted on 2026-09-06. Schema 6 implements the first workflows
 across these areas, including the lightweight processing pipeline.
 [ENRICHMENT.md](Enrichment) is the authoritative implemented-command guide.
@@ -36,6 +44,21 @@ local rendering are not part of this implementation.
 Schema 14 adds [automatic catalog link updates](Automatic-Catalog-Updates): durable
 completion events, immediate batch refreshes, and restartable retries. It reuses
 saved layouts and journaled reconciliation without consumer notifications.
+
+## Next phase: prove the complete experience
+
+The next milestone is [one end-to-end workflow and an agent acceptance
+benchmark](EXPERIENCE_ACCEPTANCE.md). Take a messy collection through inventory,
+identification review, version selection, publication and repeat maintenance.
+Measure wrong confident identifications, appropriate and unnecessary deferrals,
+human interventions, interruption recovery and semantic repeat-run stability.
+Feature count and command exit status cannot close it.
+
+Build a reviewed corpus and answer key, prove the reference journey, validate an
+independent evaluator, then run agent trials. Fix friction in existing paths as
+the evidence requires. The synthetic corpus, executable reference journey and
+independent mechanical evaluator are implemented. Isolated agent trials and
+transcript adjudication are pending; reference acceptance is not an agent score.
 
 ## Objective and current foundation
 

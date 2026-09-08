@@ -8,6 +8,7 @@ SPDX-License-Identifier: MIT
 
 **Start here**
 
+- [Programmable Catalog](Programmable-Catalog)
 - [Overview](Overview)
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
@@ -32,6 +33,7 @@ SPDX-License-Identifier: MIT
 
 **Generate and share**
 
+- [Output Consumers](Output-Consumers)
 - [Automatic Catalog Updates](Automatic-Catalog-Updates)
 - [Network Processors](Network-Processors)
 - [Rendition Workflows](Rendition-Workflows)
@@ -46,6 +48,11 @@ SPDX-License-Identifier: MIT
 
 **Operate and contribute**
 
+- [Consumer Architecture](Consumer-Architecture)
+- [Consumer Validation](Consumer-Validation)
+- [Programmable Catalog Validation](Programmable-Catalog-Validation)
+- [Programmable Catalog Review](Programmable-Catalog-Review)
+- [Experience Acceptance](Experience-Acceptance)
 - [Maintenance](Maintenance)
 - [Database Migrations](Database-Migrations)
 - [Troubleshooting](Troubleshooting)
