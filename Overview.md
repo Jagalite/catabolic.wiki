@@ -5,6 +5,8 @@ SPDX-FileCopyrightText: 2026 The Catabolic Contributors
 SPDX-License-Identifier: MIT
 -->
 
+![Catabolic — a glowing blue cube dissolving into colorful film frames](https://raw.githubusercontent.com/Jagalite/catabolic/main/docs/assets/catabolic-banner.png)
+
 **A programmable media catalog.**
 
 People and agents decide what belongs. Queries select catalog state. Rules
@@ -34,8 +36,10 @@ including implemented operation types, compatibility and validation limits.
   mounted storage locations, and search the recorded catalog while they're offline.
 - **Organize it your way.** Add titles, identities, tags, and relationships to
   movies, TV, music, books, audiobooks, comics, photos, documents, and more.
-- **Track your cataloging work.** Keep an entry worklog, defer unresolved items,
-  and check required work before marking an entry complete.
+- **Track your cataloging work.** Use the [work inbox](Work-Inbox) to find
+  unidentified files, pending reviews, and processing or projection failures.
+  Keep an entry worklog, defer unresolved items, and check required work before
+  marking an entry complete.
 - **Make collections from searches.** Save a selection, such as favorite films or
   books by an author, and refresh it into a symlink folder when you choose.
 - **Build symlink libraries for your apps.** Generate popular folder formats or
@@ -51,6 +55,13 @@ including implemented operation types, compatibility and validation limits.
   library, keep originals in another, and register results from external processors.
   [Automatic catalog updates](Automatic-Catalog-Updates) can add links when new
   versions become ready, with durable retries for offline destinations.
+- **Keep projections useful during storage outages.** [Fallback policies](Fallback)
+  try saved candidate queries in order: originals, backup occurrences, then existing
+  renditions. Logical membership survives outages, and an explicitly enabled worker
+  performs recoverable symlink switches with stable failback.
+- **Select audio and subtitles consistently.** [Media components](Media-Components)
+  make embedded streams and external files queryable together, with explicit
+  compatibility and separate extraction/mux operations.
 - **Coordinate network processing.** Submit work through a versioned HTTP receipt
   adapter, with durable jobs and worker leases. Estimates learn from successful
   local renders, and paged rules can select up to 100,000 IDs. See
@@ -60,6 +71,22 @@ For example, the same film can appear in your Plex library and a favorites folde
 without storing another copy of the movie. Each symlink points to the existing
 file while giving it a name and location suited to that library. You can preview
 the changes before applying them.
+
+## Build an application on the catalog
+
+The optional [HTTP backend](HTTP) exposes authorized GraphQL, operator SQL,
+saved queries, metadata, revision-pinned content and durable rendition requests.
+Scoped tokens can permit browser derivatives while denying originals. A separate
+foreground worker prepares approved recipes; reusable short-lived tickets support
+browser range requests. CLI and HTTP share jobs, artifacts and recovery.
+
+Install the optional HTTP dependencies and configure grants/source exposure before
+starting `catabolic --db catalog.db api serve`. The server defaults to loopback
+and existing-content mode. Processing requires explicit enablement and a worker.
+The [HTTP guide](HTTP) records limits and current release qualification.
+The [public developer contract](HTTP#public-developer-contract) includes typed
+responses, stable operation IDs, versioned OpenAPI/GraphQL artifacts and generated
+TypeScript client acceptance tests.
 
 ## Works with your media apps
 
@@ -72,6 +99,16 @@ See [supported applications](https://github.com/Jagalite/catabolic/blob/main/doc
 integration's requirements. Folder presets and import options behave differently;
 imports copy or upload selected media.
 
+### Start from an existing Plex library
+
+[Import Plex metadata](Output-Consumers#import-an-existing-plex-library-into-catabolic)
+to bootstrap file identification from your existing library. Connect your Plex
+server, map its media paths to scanned Catabolic sources, then preview and apply
+a bounded page. Imports preserve existing metadata, retain Plex identity and
+provenance, and report ambiguous or unavailable files for review. They do not copy
+media or change Plex. Movies, episode files, music tracks and photos are supported;
+parent relationships, playlists and watched state are outside the import scope.
+
 ### Connect published outputs to Plex or Jellyfin
 
 [Consumer bindings](Output-Consumers) connect a projection or media subtree to an
@@ -80,8 +117,8 @@ then records durable scan generations and can automatically request library scan
 Unchanged output creates no new scan. Offline servers leave retryable delivery
 work without rerendering completed media or rewriting unchanged links.
 
-Plex supports discovery, existing-library binding, explicit library creation,
-normal section scans and bounded file-path indexing checks. Jellyfin supports
+Plex supports browser sign-in, server/library discovery, existing-library binding,
+explicit library creation, normal section scans and bounded file-path indexing checks. Jellyfin supports
 existing-library bindings and scans; legacy refresh commands remain available.
 Folder naming presets for other apps do not imply an API integration.
 
@@ -97,7 +134,7 @@ Requires **Python 3.11+** on **macOS or Linux**.
 ```sh
 python3 -m venv ~/.venvs/catabolic
 . ~/.venvs/catabolic/bin/activate
-python -m pip install 'git+https://github.com/Jagalite/catabolic.git'
+python -m pip install catabolic
 catabolic --help
 ```
 
@@ -117,10 +154,28 @@ Catabolic is a command-line application and is currently **alpha**. Keep backups
 and start with a small collection. Generated folders need access to their source
 files; they are not independent backups.
 
-## Operator guide
+## Agentic Operator guide
 
-The recommended cycle is **scan → review and catalog → preview outputs → sync
-and verify → repeat maintenance**. Start with the
+People and agents use the same five workflows:
+
+- **Discover and identify:** bind sources → scan → inspect the inbox → propose
+  identities and associations → review and accept proposals.
+- **Curate and complete:** inspect requirements → resolve reviews through their
+  owning services → check readiness → mark curation complete. Missing required
+  evidence can bring an item back into needs_attention. See [worklogs and
+  requirements](Entry-Worklog).
+- **Publish libraries:** save queries and output layouts → preview → publish →
+  verify. Curation readiness and projection health are separate. See the
+  [query → rule → projection guide](Programmable-Catalog).
+- **Process media:** choose an approved operation → admit jobs → run workers →
+  inspect generated artifacts and lineage → recover failures. See
+  [processing rules](Processing-Rules) and [artifacts](Generated-Media).
+- **Maintain continuously:** configure and enable watchers → run the supervisor →
+  inspect reports, history and the inbox → address outstanding work. See
+  [watchers](Watchers).
+
+The daily loop is **scan or supervise → inbox summary → inbox list → inbox show
+→ existing operation → check again**. Start with the
 [setup walkthrough](https://github.com/Jagalite/catabolic/wiki/Getting-Started)
 to register sources and configure output catalogs and layouts. Then select your
 database and profile for the commands below:
@@ -135,21 +190,107 @@ If an upgrade is required, follow the
 [migration guide](https://github.com/Jagalite/catabolic/wiki/Database-Migrations)
 before continuing.
 
-### Discover and review
+### 1. Refresh evidence: manually or with watchers
+
+Choose either entry path using the database/profile selected above.
+
+For a manual refresh:
 
 ```sh
 catabolic scan
-catabolic files --unidentified
-catabolic item list --curation-status pending
-catabolic item list --curation-status deferred
-catabolic item list --curation-status needs_attention
 ```
 
-Review identities, associations and tags, and record decisions in each entry's
-worklog. Follow pagination to see the full backlog. The
+Scans publish discoveries in guarded batches and report unfinished directories.
+Use `scan --continue-request REQUEST_ID --extended` to continue outstanding work;
+see [guarded observation policies and coverage](Source-Observations#guarded-discovery-and-continuation-schema-27).
+
+For scheduled refreshes, [configure a watcher once](#configure-a-watcher-once),
+then keep its supervisor running:
+
+```sh
+catabolic supervise
+```
+
+`supervise` runs continuously in the foreground; `supervise --once` handles one
+pass. Watchers may refresh source observations when their plans require it.
+Check scan or watcher results for incomplete evidence. Both paths lead to the
+same inbox steps below; with a foreground supervisor, use another terminal with
+the same database/profile.
+
+### 2. Inspect the inbox
+
+```sh
+catabolic --json inbox summary
+catabolic --json inbox list --limit 100
+catabolic --json inbox show WORK_KEY
+```
+
+Replace `WORK_KEY` with a key returned by `list`. Detail explains why the work
+appears, which record owns it, and which existing operation addresses it. Follow
+`next_cursor` with `inbox list --after CURSOR`; `--include-inactive` includes
+waiting, deferred and historical entries. Reads use recorded evidence and do not
+scan or complete work. An empty actionable inbox does not prove curation finished.
+See the [inbox guide](Work-Inbox) for query examples and completion reporting.
+
+### 3. Act through the owning service, then check again
+
+Use the entry's suggested operation after reloading its owner and checking current
+eligibility and preconditions. Suggestions describe work; they do not authorize it.
+Review identities, associations and tags through the proposal workflow, resolve
+explicit reviews through requirement operations, and record decisions in each
+entry's worklog. The
 [recommended workflow](https://github.com/Jagalite/catabolic/wiki/Recommended-Workflow)
 covers curation, completion checks, and the first preview/apply/sync/verify cycle
 for your symlink folders.
+
+After acting, return to **step 2** to check recorded results. Return to **step 1**
+when evidence needs refreshing. Keep checking even without new notifications:
+previously outstanding work remains discoverable until its owner resolves it.
+
+### Configure a watcher once
+
+For scanning alone, use an [observation-only watcher](Source-Observations):
+`{"plan":{"kind":"observation","sources":["media"]},"schedule":{"kind":"interval","seconds":3600}}`.
+It schedules the same one-shot operation as `scan`, with no query or reaction.
+`supervise --once` processes eligible watcher work; it does not mean “scan all sources once.”
+
+For a query report as well as observation, use the configuration below.
+
+Save an inbox query using the [inbox query examples](Work-Inbox#queries-and-watchers),
+then put its immutable query revision ID in `inbox-watcher.json`:
+
+```json
+{
+  "version": 1,
+  "authority": "local_owner",
+  "plan": {"kind": "query", "query_id": "IMMUTABLE_QUERY_REVISION"},
+  "schedule": {"kind": "interval", "seconds": 3600},
+  "max_age_seconds": 300,
+  "reaction": "report"
+}
+```
+
+Using the database/profile selected above:
+
+```sh
+catabolic watcher put inbox-audit --file inbox-watcher.json
+catabolic watcher preview inbox-audit
+catabolic watcher enable inbox-audit
+catabolic watcher run inbox-audit
+```
+
+Continue with the supervisor entry path in **step 1**, then use the shared inbox
+flow in **steps 2–3**. This report watcher does not perform suggested inbox actions
+or launch an agent. To inspect watcher scheduling and failures:
+
+```sh
+catabolic watcher pending
+catabolic watcher history inbox-audit
+```
+
+The [watcher guide](Watchers) covers schedules,
+events and recovery. For watcher-owned projections, use `watcher run` for repair
+or inventory-only maintenance; legacy maintenance does not reconcile those outputs.
 
 ### Run routine maintenance
 
@@ -198,25 +339,53 @@ Ordinary maintenance does neither. For agents and scheduled runs, use global
 
 ### Set up delivery once
 
-After creating a projection/output catalog named `cinema`, supply `PLEX_TOKEN`
-through protected local configuration and discover the server's libraries:
+Start with a configured projection named `cinema` that publishes movie links
+under `Movies`. Use the database/profile selected above. Sign in with Plex, open
+the returned `authorization_url`, then complete the login with its `login_id`:
+
+```sh
+catabolic consumer plex-login
+catabolic consumer plex-login-complete LOGIN_ID
+```
+
+Completion returns a private `credential_file` path without printing the token.
+Replace the example endpoint with your Plex server address and `CREDENTIAL_FILE`
+with that path. Login does not discover the server address automatically.
 
 ```sh
 catabolic consumer connection-put home --application plex \
-  --endpoint https://plex.example.test:32400 --credential-env PLEX_TOKEN --apply
+  --endpoint https://plex.example.test:32400 --credential-file CREDENTIAL_FILE --apply
 catabolic consumer discover home --type movie
 ```
 
-If discovery reports library `7` rooted at `/media/Movies`, preview the binding
-below, then repeat it with `--apply` to save it:
+If discovery reports library `7` rooted at `/media/Movies`, preview and then save
+the binding. The remote root is the path **as Plex sees it**, which may differ
+from the host's output path. Plex also needs access to the symlinks' targets.
 
 ```sh
 catabolic consumer bind cinema-plex --connection home --catalog cinema \
   --subtree Movies --remote-root /media/Movies --library-id 7 --type movie \
   --automatic --initial-scan
+catabolic consumer bind cinema-plex --connection home --catalog cinema \
+  --subtree Movies --remote-root /media/Movies --library-id 7 --type movie \
+  --automatic --initial-scan --apply
 catabolic projection execute cinema
+catabolic consumer run --limit 10
 catabolic consumer bindings
+catabolic consumer verify-indexing cinema-plex --limit 100
 ```
+
+`--initial-scan` schedules existing published files; `--automatic` enables delivery
+after future publication. A saved binding alone does not start a worker. Scan
+acceptance means Plex accepted the request; `verify-indexing` separately reports
+whether expected paths were found and may be inconclusive while indexing or in a
+large library. An output catalog without a saved projection can use `sync` and
+`verify` instead; see the [consumer guide](Output-Consumers).
+
+For SSH, open the sign-in link on another device. Scheduled workers need access
+to the same credential file. An existing token can instead be supplied through
+protected configuration with `--credential-env PLEX_TOKEN`; see
+[sign-in and credential setup](Output-Consumers#sign-in-with-plex).
 
 Publication performs a bounded delivery drain when automatic delivery is enabled.
 Schedule `catabolic consumer run --limit 10` for delayed retries, or supervise
@@ -226,8 +395,29 @@ service. Inspect `consumer attempts` and `consumer events` for separate outcomes
 The [consumer guide](Output-Consumers) covers explicit library creation, path
 mapping, repair and optional Apprise subscriptions. Apprise is installed separately
 with the `notifications` extra; its per-destination retries are independent of
-scan delivery. Upgrade existing databases explicitly to schema 17; upgrading does
-not enable new automatic network actions.
+scan delivery. Preview and apply any required database upgrade before setup;
+the current schema is 27. Upgrading does not enable automatic network actions.
+
+## Publishing a release
+
+Keep the version in `pyproject.toml` and `src/catabolic/__init__.py` identical,
+then create and push a matching `vVERSION` tag on the release commit. Pushing a
+version tag runs the release validation workflow; publication requires a separate
+manual request after configuring PyPI Trusted Publishing.
+
+For example, to publish version `0.1.0` from its matching tag:
+
+```sh
+gh workflow run release.yml --ref v0.1.0 -f publish=true
+```
+
+The workflow runs all CI checks before uploading the tested wheel and source
+archive to PyPI. It uses the `pypi` GitHub environment and Trusted Publishing;
+no stored API token is required. Configure the PyPI publisher for `Jagalite`,
+repository `catabolic`, workflow `release.yml`, and environment `pypi`.
+Any configured environment approval is still required. Ordinary branch pushes
+never publish. See [release setup and validation](Release-Testing#pypi-trusted-publishing)
+for first-publication setup and recovery after an interrupted upload.
 
 ## Learn more
 
@@ -246,6 +436,10 @@ Documentation is also available offline: run `catabolic docs` after installation
 ## License
 
 [MIT](https://github.com/Jagalite/catabolic/blob/main/LICENSE). Copyright 2026 Jaga Tranvo and The Catabolic Contributors.
+
+Owner-controlled source identity settings and their evidence are described in [Trust policies](Trust-Policies), also available with `catabolic docs trust`.
+
+Named query watchers share source observations while maintaining independent schedules and projection ownership. See [the watcher guide](Watchers).
 
 ---
 

@@ -32,6 +32,8 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Work Inbox](Work-Inbox) | Outstanding work, evidence and existing owner operations |
+| [Media Components](Media-Components) | Embedded and external tracks, compatibility and packaging |
 | [Entry Worklog](Entry-Worklog) | Entry status, completion checks and append-only worklogs |
 | [Operations](Operations) | Sources, profiles, scans, sync and recovery |
 | [Media Model](Media-Model) | Items, identities, file roles and relationships |
@@ -42,6 +44,10 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Source Observations](Source-Observations) | Guarded scanning, exclusions, batches and continuation |
+| [Watchers](Watchers) | Observation and query schedules with explicit reactions |
+| [Fallback](Fallback) | Ordered queries, compatible packages and failback |
+| [HTTP](HTTP) | Authorized catalog queries and content delivery |
 | [SQL Queries](SQL-Queries) | Views, joins, grouping, parameters and limits |
 | [GraphQL](GraphQL) | Nested queries, variables and pagination |
 | [Query Folders](Query-Folders) | Saved selections as generated folders |
@@ -69,6 +75,7 @@ Bind sources → scan → identify and tag → select and name
 
 | Guide | Contents |
 | --- | --- |
+| [Trust Policies](Trust-Policies) | Source identity, evidence and owner configuration |
 | [Consumer Architecture](Consumer-Architecture) | Publication ownership, adapter decisions and schema 17 migration |
 | [Consumer Validation](Consumer-Validation) | Protocol, recovery and installed-package evidence; live-server limits |
 | [Programmable Catalog Validation](Programmable-Catalog-Validation) | Executed regression, consumer and scale evidence |

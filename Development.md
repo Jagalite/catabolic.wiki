@@ -147,6 +147,38 @@ artifact reports. Ship the same artifact that passed packaged acceptance, and
 record any remaining platform/consumer limitations. Audit reports describe their
 recorded snapshot, not a perpetual certification of every later commit.
 
+
+## Optional HTTP validation
+
+Install `requirements/http-test.lock` with `--require-hashes --only-binary=:all:`
+to run the HTTP tests; CLI-only environments skip them. Run
+`python -m unittest tests.test_execution_claims tests.test_http_backend tests.test_http_renditions tests.test_http_review -q`
+for local claims, adversarial access, exact content and real rendition coverage.
+Build a wheel, install it with locked HTTP dependencies into a fresh virtualenv,
+then run `scripts/http_acceptance.py --python VENV/bin/python --root NEW_DIRECTORY`.
+The script owns only disposable fixtures and foreground child processes. CI runs
+this installed journey on Linux and macOS. Never substitute a production catalog,
+media root or live account credential for these fixtures.
+
+## Public HTTP contract checks
+
+With the optional HTTP test dependencies installed, run:
+
+```sh
+python scripts/http_contract.py --check
+python -m unittest tests.test_http_contract -q
+npm --prefix tests/clients ci --ignore-scripts
+npm --prefix tests/clients test
+```
+
+`python scripts/http_contract.py` exports the current contract from an isolated
+empty catalog. The version comes from `catabolic.http.contract.VERSION`. Preserve
+existing release directories and stable operation IDs when introducing a new
+contract revision. `python scripts/check_http_releases.py <base-commit>` verifies
+that published artifacts remain unchanged. CI runs the generated TypeScript client
+against the installed wheel's server/worker journey on Linux and macOS. See the
+[HTTP developer contract](HTTP#public-developer-contract) for response semantics.
+
 ---
 
 [Edit this guide in the repository](https://github.com/Jagalite/catabolic/blob/main/docs/DEVELOPMENT.md). This wiki page is generated from that source; see [Development](Development) for publishing.

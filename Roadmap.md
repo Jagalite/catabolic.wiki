@@ -48,7 +48,7 @@ saved layouts and journaled reconciliation without consumer notifications.
 ## Next phase: prove the complete experience
 
 The next milestone is [one end-to-end workflow and an agent acceptance
-benchmark](EXPERIENCE_ACCEPTANCE.md). Take a messy collection through inventory,
+benchmark](Experience-Acceptance). Take a messy collection through inventory,
 identification review, version selection, publication and repeat maintenance.
 Measure wrong confident identifications, appropriate and unnecessary deferrals,
 human interventions, interruption recovery and semantic repeat-run stability.

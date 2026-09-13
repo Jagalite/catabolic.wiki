@@ -17,6 +17,8 @@ SPDX-License-Identifier: MIT
 
 **Catalog and curate**
 
+- [Work Inbox](Work-Inbox)
+- [Media Components](Media-Components)
 - [Entry Worklog](Entry-Worklog)
 - [Operations](Operations)
 - [Media Model](Media-Model)
@@ -25,6 +27,10 @@ SPDX-License-Identifier: MIT
 
 **Query and automate**
 
+- [Source Observations](Source-Observations)
+- [Watchers](Watchers)
+- [Fallback](Fallback)
+- [HTTP](HTTP)
 - [SQL Queries](SQL-Queries)
 - [GraphQL](GraphQL)
 - [Query Folders](Query-Folders)
@@ -48,6 +54,7 @@ SPDX-License-Identifier: MIT
 
 **Operate and contribute**
 
+- [Trust Policies](Trust-Policies)
 - [Consumer Architecture](Consumer-Architecture)
 - [Consumer Validation](Consumer-Validation)
 - [Programmable Catalog Validation](Programmable-Catalog-Validation)
